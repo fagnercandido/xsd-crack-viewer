@@ -1,0 +1,59 @@
+# Gradle
+.gradle/
+build/
+local.properties
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+Icon?
+._*
+
+# Environment / Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.truststore
+*.secret
+*.credentials
+credentials.json
+secrets.json
+token.json
+
+# Java / Kotlin
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# Logs
+*.log
+logs/
+
+# Package managers
+node_modules/
+.npm/
+
+# Distribution / Signing
+*.zip
+*.tar.gz
+*.asc
+*.gpg
+chain.crt
+signing.pem

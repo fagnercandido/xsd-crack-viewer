@@ -1,0 +1,108 @@
+<idea-plugin>
+    <id>com.xsdcrack.viewer</id>
+    <name>XSD Crack Viewer</name>
+    <version>1.5.1</version>
+    <vendor email="fagner.candido@gmail.com" url="https://github.com/fagnercandido">Fagner Candido</vendor>
+
+    <description><![CDATA[
+        <h2>XSD Crack Viewer</h2>
+        <p>
+            A beautiful, interactive visual graph viewer for XSD schema files,
+            inspired by <a href="https://jsoncrack.com">jsoncrack.com</a>.
+        </p>
+        <p>
+            Opens as a secondary editor tab when viewing <code>.xsd</code> files,
+            displaying the schema hierarchy as interactive, draggable, color-coded
+            nodes connected by smooth curved lines on a dark canvas.
+        </p>
+        <h3>Features</h3>
+        <ul>
+            <li>Color-coded nodes with type + name in the header bar (e.g. <code>complexType: TNFe</code>)</li>
+            <li>XSD documentation tag support — shows inline documentation in nodes</li>
+            <li>Right-click → "Go to Element in XSD" to navigate to the source line</li>
+            <li>Expand/collapse nodes interactively — starts collapsed for easy navigation</li>
+            <li>Stable layout on expand/collapse — no jarring zoom changes</li>
+            <li>Drag individual nodes to arrange the graph</li>
+            <li>Zoom and pan with mouse wheel and drag</li>
+            <li>Child count badges on expandable nodes</li>
+            <li>Beautiful dark theme with smooth Bezier curve connections</li>
+            <li>Toolbar with Zoom, Fit View, Expand All, Collapse All, and Re-layout</li>
+            <li>Tooltips showing full node attributes and documentation on hover</li>
+        </ul>
+        <h3>Author</h3>
+        <p>
+            <b>Fagner Candido</b><br/>
+            <a href="https://github.com/fagnercandido">GitHub</a> |
+            <a href="https://www.linkedin.com/in/fagner-souza-candido/">LinkedIn</a>
+        </p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <h3>1.5.1 — Marketplace Ready</h3>
+        <ul>
+            <li>Added MIT LICENSE file</li>
+            <li>Cleaned up dead light theme code</li>
+            <li>Updated all version references</li>
+        </ul>
+        <h3>1.5.0</h3>
+        <ul>
+            <li>Properties panel and Minimap are now off by default — toggle via toolbar buttons</li>
+            <li>Fixed mouse zoom (scroll wheel) — smooth zoom with trackpad/mouse, no more jumps</li>
+            <li>Removed Light Theme (dark theme only for consistent visual quality)</li>
+        </ul>
+        <h3>1.4.0 — Major Feature Release</h3>
+        <ul>
+            <li><b>Search:</b> Ctrl+F to search elements by name, type, attributes, or documentation</li>
+            <li><b>Import/Include Resolution:</b> Automatically resolves and parses referenced XSD files</li>
+            <li><b>Cardinality Labels:</b> Shows minOccurs/maxOccurs (0..*, 1..1) on edges like UML</li>
+            <li><b>Export to PNG:</b> Save the graph as a PNG image for documentation</li>
+            <li><b>Node Type Filters:</b> Show/hide node types (element, complexType, etc.)</li>
+            <li><b>Properties Panel:</b> Full node details panel on the right side</li>
+            <li><b>Breadcrumb Path:</b> Shows full path from root to selected node</li>
+            <li><b>Keyboard Shortcuts:</b> +/-, Ctrl+0, Enter, Arrows, Escape</li>
+            <li><b>Minimap:</b> Mini overview map with viewport indicator</li>
+            <li><b>Color Legend:</b> Visual legend with all node type colors and shortcuts</li>
+            <li><b>Unused Type Detection:</b> Highlights unreferenced complexType/simpleType</li>
+            <li><b>Light Theme:</b> Automatic dark/light theme following IDE settings</li>
+        </ul>
+        <h3>1.3.0</h3>
+        <ul>
+            <li><b>Security:</b> XXE (XML External Entity) protection in XSD parser</li>
+            <li><b>Security:</b> Secure XML processing with disabled external entities and DTDs</li>
+            <li><b>Fix:</b> Proper resource cleanup on editor dispose (memory leak prevention)</li>
+            <li><b>Build:</b> Migrated to IntelliJ Platform Gradle Plugin 2.x</li>
+            <li><b>Build:</b> Removed untilBuild for forward compatibility with future IDE versions</li>
+            <li><b>Build:</b> Fixed Kotlin stdlib conflict with IntelliJ Platform bundled version</li>
+            <li><b>Build:</b> Upgraded to Gradle 8.13</li>
+        </ul>
+        <h3>1.2.0</h3>
+        <ul>
+            <li>Type + name displayed in the colored header bar (e.g. complexType: TNFe)</li>
+            <li>XSD documentation tag support — inline docs shown in nodes</li>
+            <li>Right-click "Go to Element in XSD" navigation to source</li>
+            <li>Stable layout on expand/collapse — no zoom jumps</li>
+            <li>Replaced yellow node colors with pink and lavender for better readability</li>
+            <li>Annotation nodes removed — documentation extracted into parent node</li>
+            <li>Improved attribute rendering with key/value color separation</li>
+        </ul>
+        <h3>1.1.0</h3>
+        <ul>
+            <li>Custom plugin icon</li>
+        </ul>
+        <h3>1.0.0</h3>
+        <ul>
+            <li>Initial release</li>
+            <li>Visual XSD graph viewer with dark theme</li>
+            <li>Expand/collapse nodes with child count badges</li>
+            <li>Draggable nodes, zoom, and pan</li>
+            <li>Type-reference edges with dashed lines</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileEditorProvider
+            implementation="com.xsdcrack.editor.XsdGraphFileEditorProvider"/>
+    </extensions>
+</idea-plugin>
